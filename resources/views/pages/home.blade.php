@@ -115,7 +115,7 @@
                         </div>
                         <div class="alt-font text-dark-gray fs-24 mb-10px">Keranjang</div>
                         <p class="mb-15px shortcut-text">Cek item sebelum checkout.</p>
-                        <a href="javascript:void(0);" class="btn btn-very-small btn-dark-gray btn-round-edge">Buka</a>
+                        <a href="{{ route('cart.index') }}" class="btn btn-very-small btn-dark-gray btn-round-edge">Buka</a>
                     </div>
                 </div>
 
@@ -147,30 +147,14 @@
 
             <div class="category-scroll-wrap">
                 <div class="home-category-scroll">
-                    <a href="javascript:void(0);" class="home-category-item">
-                        <img src="https://placehold.co/140x140" class="rounded-circle mb-10px" alt="">
-                        <div class="alt-font fs-22 text-dark-gray">Coffee</div>
-                    </a>
-
-                    <a href="javascript:void(0);" class="home-category-item">
-                        <img src="https://placehold.co/140x140" class="rounded-circle mb-10px" alt="">
-                        <div class="alt-font fs-22 text-dark-gray">Non Coffee</div>
-                    </a>
-
-                    <a href="javascript:void(0);" class="home-category-item">
-                        <img src="https://placehold.co/140x140" class="rounded-circle mb-10px" alt="">
-                        <div class="alt-font fs-22 text-dark-gray">Snack</div>
-                    </a>
-
-                    <a href="javascript:void(0);" class="home-category-item">
-                        <img src="https://placehold.co/140x140" class="rounded-circle mb-10px" alt="">
-                        <div class="alt-font fs-22 text-dark-gray">Food</div>
-                    </a>
-
-                    <a href="javascript:void(0);" class="home-category-item">
-                        <img src="https://placehold.co/140x140" class="rounded-circle mb-10px" alt="">
-                        <div class="alt-font fs-22 text-dark-gray">Dessert</div>
-                    </a>
+                    @forelse($categories as $category)
+                        <a href="{{ route('menu.index') }}" class="home-category-item">
+                            <img src="https://placehold.co/140x140" class="rounded-circle mb-10px" alt="{{ $category->name }}">
+                            <div class="alt-font fs-22 text-dark-gray">{{ $category->name }}</div>
+                        </a>
+                    @empty
+                        <div class="text-center w-100">Belum ada kategori.</div>
+                    @endforelse
                 </div>
             </div>
         </div>
@@ -189,53 +173,39 @@
             </div>
 
             <div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-3">
-                <div class="col">
-                    <div class="bg-white border-radius-6px overflow-hidden box-shadow-medium h-100">
-                        <img src="https://placehold.co/800x605" class="w-100" alt="">
-                        <div class="p-4 p-lg-5 text-center">
-                            <div class="alt-font fs-28 text-dark-gray mb-10px">Cappuccino</div>
-                            <p class="mb-10px home-product-text">Kopi susu creamy dengan foam lembut.</p>
-                            <div class="fw-600 text-base-color fs-20 mb-15px">Rp25.000</div>
-                            <a href="javascript:void(0);" class="btn btn-small btn-dark-gray btn-round-edge">Tambah</a>
-                        </div>
-                    </div>
-                </div>
+                @forelse($popularMenus as $menu)
+                    <div class="col">
+                        <div class="bg-white border-radius-6px overflow-hidden box-shadow-medium h-100">
+                            <img src="{{ $menu->image ? asset($menu->image) : 'https://placehold.co/800x605' }}"
+                                class="w-100"
+                                alt="{{ $menu->name }}"
+                                style="height: 220px; object-fit: cover;">
 
-                <div class="col">
-                    <div class="bg-white border-radius-6px overflow-hidden box-shadow-medium h-100">
-                        <img src="https://placehold.co/800x605" class="w-100" alt="">
-                        <div class="p-4 p-lg-5 text-center">
-                            <div class="alt-font fs-28 text-dark-gray mb-10px">Es Kopi Susu</div>
-                            <p class="mb-10px home-product-text">Signature kopi susu favorit pelanggan.</p>
-                            <div class="fw-600 text-base-color fs-20 mb-15px">Rp22.000</div>
-                            <a href="javascript:void(0);" class="btn btn-small btn-dark-gray btn-round-edge">Tambah</a>
-                        </div>
-                    </div>
-                </div>
+                            <div class="p-4 p-lg-5 text-center">
+                                <div class="alt-font fs-28 text-dark-gray mb-10px">{{ $menu->name }}</div>
+                                <p class="mb-10px home-product-text">
+                                    {{ $menu->description ?: 'Menu tersedia untuk dipesan.' }}
+                                </p>
+                                <div class="fw-600 text-base-color fs-20 mb-15px">
+                                    Rp{{ number_format($menu->price, 0, ',', '.') }}
+                                </div>
 
-                <div class="col">
-                    <div class="bg-white border-radius-6px overflow-hidden box-shadow-medium h-100">
-                        <img src="https://placehold.co/800x605" class="w-100" alt="">
-                        <div class="p-4 p-lg-5 text-center">
-                            <div class="alt-font fs-28 text-dark-gray mb-10px">French Fries</div>
-                            <p class="mb-10px home-product-text">Kentang goreng renyah, cocok untuk sharing.</p>
-                            <div class="fw-600 text-base-color fs-20 mb-15px">Rp18.000</div>
-                            <a href="javascript:void(0);" class="btn btn-small btn-dark-gray btn-round-edge">Tambah</a>
+                                <form action="{{ route('cart.add', $menu->id) }}" method="POST">
+                                    @csrf
+                                    <button type="submit" class="btn btn-small btn-dark-gray btn-round-edge">
+                                        Tambah
+                                    </button>
+                                </form>
+                            </div>
                         </div>
                     </div>
-                </div>
-
-                <div class="col">
-                    <div class="bg-white border-radius-6px overflow-hidden box-shadow-medium h-100">
-                        <img src="https://placehold.co/800x605" class="w-100" alt="">
-                        <div class="p-4 p-lg-5 text-center">
-                            <div class="alt-font fs-28 text-dark-gray mb-10px">Croffle</div>
-                            <p class="mb-10px home-product-text">Perpaduan croissant dan waffle yang crunchy.</p>
-                            <div class="fw-600 text-base-color fs-20 mb-15px">Rp20.000</div>
-                            <a href="javascript:void(0);" class="btn btn-small btn-dark-gray btn-round-edge">Tambah</a>
+                @empty
+                    <div class="col-12 text-center">
+                        <div class="bg-white border-radius-6px p-5 box-shadow-small">
+                            <h4 class="alt-font text-dark-gray">Belum ada menu populer</h4>
                         </div>
                     </div>
-                </div>
+                @endforelse
             </div>
 
             <div class="row mt-4 mt-lg-5">

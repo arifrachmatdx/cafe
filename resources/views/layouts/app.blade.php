@@ -37,9 +37,11 @@
     @yield('content')
 
     <div class="floating-cart-button">
-        <a href="javascript:void(0);" class="floating-cart-link-icon" aria-label="Keranjang">
+        <a href="{{ route('cart.index') }}" class="floating-cart-link-icon" aria-label="Keranjang">
             <i class="feather icon-feather-shopping-cart"></i>
-            <span class="floating-cart-badge">0</span>
+            <span class="floating-cart-badge">
+                {{ collect(session('cart', []))->sum('quantity') }}
+            </span>
         </a>
     </div>
 
